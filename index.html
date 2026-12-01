@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="MindNest student wellness analytics and mental health signal check-in."
+    />
+    <title>MindNest — Mental Wellness</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="navbar">
+        <a class="brand" href="#home" aria-label="MindNest home">
+          <span class="brand-mark"><span></span><i></i></span>
+          <span class="brand-name">MindNest<small>Mental Wellness</small></span>
+        </a>
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+        <nav class="nav-links" id="navLinks">
+          <a class="active" href="#home">Home</a>
+          <a href="#features">Features</a>
+          <a href="#about">About</a>
+          <a href="#check">Wellness Check</a>
+        </nav>
+        <a class="nav-cta" href="#check">Get Started <span>→</span></a>
+      </header>
+
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="pulse"></span> STUDENT WELLNESS ANALYTICS
+          </div>
+          <h1>Small Steps<br />for a Healthier<br /><em>Mind.</em></h1>
+          <p class="intro">
+            Understand how your daily habits, screen time, and stress may be
+            affecting your wellbeing. A little awareness can be the start of a
+            brighter day.
+          </p>
+          <div class="benefits" id="features">
+            <div class="benefit">
+              <span class="benefit-icon">♧</span
+              ><span>Understand<br />your mind</span>
+            </div>
+            <div class="benefit">
+              <span class="benefit-icon">▥</span
+              ><span>Track your<br />daily habits</span>
+            </div>
+            <div class="benefit">
+              <span class="benefit-icon">☺</span
+              ><span>Build a<br />healthier you</span>
+            </div>
+          </div>
+          <div class="hero-action">
+            <a class="primary-btn" href="#check"
+              >Get Your Mental Health Signal <span>→</span></a
+            >
+            <small>It only takes a minute</small>
+          </div>
+          <p class="hero-disclaimer">
+            A wellness signal based on your daily rhythm — not a diagnosis.
+          </p>
+        </div>
+        <div
+          class="hero-art"
+          role="img"
+          aria-label="A peaceful student meditating on a brain surrounded by plants"
+        >
+          <div class="thought-cloud">〰</div>
+          <div class="sun-face">☺</div>
+          <div class="hand-note">
+            A healthier<br />mind for a<br />brighter future <span>↙</span>
+          </div>
+          <div class="plant plant-left">🌿</div>
+          <div class="plant plant-right">🌱</div>
+          <div class="brain-stage">
+            <div class="brain">🧠</div>
+            <div class="brain-shadow"></div>
+          </div>
+          <div class="meditator">
+            <div class="hair"></div>
+            <div class="head">
+              <span class="eyes">⌣</span><span class="smile">⌣</span>
+            </div>
+            <div class="headphones"></div>
+            <div class="body"></div>
+            <div class="arm arm-left"></div>
+            <div class="arm arm-right"></div>
+            <div class="leg leg-left"></div>
+            <div class="leg leg-right"></div>
+            <div class="shoe shoe-left"></div>
+            <div class="shoe shoe-right"></div>
+          </div>
+          <div class="books"><i></i><i></i><i></i></div>
+          <div class="wellness-badge">
+            <span>✿</span><small>YOUR MENTAL WELLNESS<br />OUR PRIORITY</small>
+          </div>
+          <div class="ground"></div>
+        </div>
+      </section>
+
+      <section class="below" id="about">
+        <div>
+          <span class="section-kicker">A MOMENT FOR YOU</span>
+          <h2>Your wellbeing matters.</h2>
+          <p>
+            MindNest turns everyday patterns into easy-to-understand signals, so
+            you can reflect on your routine and make informed choices.
+          </p>
+        </div>
+        <div class="mini-card">
+          <span>✧</span><b>Insight, not diagnosis</b>
+          <p>
+            Use your result as a reflection tool — not a medical assessment.
+          </p>
+        </div>
+        <div class="mini-card">
+          <span>♡</span><b>Gentle by design</b>
+          <p>
+            No pressure to be perfect. Progress can begin with one small step.
+          </p>
+        </div>
+      </section>
+
+      <section class="assessment-wrap" id="check">
+        <div class="assessment-heading">
+          <span class="section-kicker">YOUR PERSONAL CHECK-IN</span>
+          <h2>Let's understand your daily rhythm.</h2>
+          <p>
+            Answer the questions below as accurately as you can. Your
+            information is used to generate an estimated score from the supplied
+            machine-learning model.
+          </p>
+        </div>
+
+        <div class="assessment-grid">
+          <form id="predict-form" class="assessment-card" novalidate>
+            <fieldset class="form-group">
+              <legend><span>01</span> Your profile</legend>
+              <div class="form-grid three">
+                <label class="field"
+                  >Age
+                  <input
+                    id="age"
+                    name="age"
+                    type="number"
+                    min="10"
+                    max="100"
+                    placeholder="e.g. 21"
+                    required
+                  />
+                  <small class="error-msg"></small>
+                </label>
+                <label class="field"
+                  >Gender
+                  <select id="gender" name="gender" required>
+                    <option value="">Select gender</option>
+                    <option>Male</option>
+                    <option>Female</option></select
+                  ><small class="error-msg"></small>
+                </label>
+                <label class="field"
+                  >Country
+                  <input
+                    id="country"
+                    name="country"
+                    list="countries"
+                    placeholder="e.g. India"
+                    required
+                  />
+                  <datalist id="countries">
+                    <option>India</option>
+                    <option>USA</option>
+                    <option>Canada</option>
+                    <option>Australia</option>
+                    <option>UK</option>
+                    <option>Germany</option>
+                    <option>Mexico</option>
+                    <option>Turkey</option>
+                    <option>France</option></datalist
+                  ><small class="error-msg"></small>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-group">
+              <legend><span>02</span> Academic & digital habits</legend>
+              <div class="form-grid two">
+                <label class="field"
+                  >Academic level
+                  <select id="academic_level" name="academic_level" required>
+                    <option value="">Choose level</option>
+                    <option>High School</option>
+                    <option>Undergraduate</option>
+                    <option>Graduate</option></select
+                  ><small class="error-msg"></small>
+                </label>
+                <label class="field"
+                  >Most-used platform
+                  <select
+                    id="most_used_platform"
+                    name="most_used_platform"
+                    required
+                  >
+                    <option value="">Choose platform</option>
+                    <option>Facebook</option>
+                    <option>LinkedIn</option>
+                    <option>Instagram</option>
+                    <option>Snapchat</option>
+                    <option>Twitter</option>
+                    <option>YouTube</option>
+                    <option>TikTok</option>
+                    <option>LINE</option>
+                    <option>KakaoTalk</option>
+                    <option>VKontakte</option>
+                    <option>WhatsApp</option>
+                    <option>WeChat</option></select
+                  ><small class="error-msg"></small>
+                </label>
+                <label class="field"
+                  >Primary purpose
+                  <select id="purpose_of_use" name="purpose_of_use" required>
+                    <option value="">Choose purpose</option>
+                    <option>Networking</option>
+                    <option>Education</option>
+                    <option>Entertainment</option>
+                    <option>News</option></select
+                  ><small class="error-msg"></small>
+                </label>
+                <label class="field"
+                  >Average daily social media use (hours)
+                  <input
+                    id="avg_daily_usage_hours"
+                    name="avg_daily_usage_hours"
+                    type="number"
+                    min="0"
+                    max="24"
+                    step="0.1"
+                    placeholder="e.g. 4.5"
+                    required
+                  />
+                  <small class="error-msg"></small>
+                </label>
+                <label class="field"
+                  >Daily phone unlocks
+                  <input
+                    id="daily_unlocks"
+                    name="daily_unlocks"
+                    type="number"
+                    min="0"
+                    step="1"
+                    placeholder="e.g. 65"
+                    required
+                  />
+                  <small class="error-msg"></small>
+                </label>
+                <label class="field"
+                  >Study hours per day
+                  <input
+                    id="study_hours"
+                    name="study_hours"
+                    type="number"
+                    min="0"
+                    max="24"
+                    step="0.1"
+                    placeholder="e.g. 5"
+                    required
+                  />
+                  <small class="error-msg"></small>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-group">
+              <legend><span>03</span> Health & wellbeing</legend>
+              <div class="form-grid two">
+                <label class="field"
+                  >Physical activity hours per day
+                  <input
+                    id="physical_activity_hours"
+                    name="physical_activity_hours"
+                    type="number"
+                    min="0"
+                    max="24"
+                    step="0.1"
+                    placeholder="e.g. 1"
+                    required
+                  />
+                  <small class="error-msg"></small>
+                </label>
+                <label class="field"
+                  >Sleep hours per night
+                  <input
+                    id="sleep_hours_per_night"
+                    name="sleep_hours_per_night"
+                    type="number"
+                    min="0"
+                    max="24"
+                    step="0.1"
+                    placeholder="e.g. 7.5"
+                    required
+                  />
+                  <small class="error-msg"></small>
+                </label>
+              </div>
+              <div class="field stress-field">
+                <span class="field-title"
+                  >How would you describe your stress level?</span
+                >
+                <div class="stress-options" id="stress_level_group">
+                  <button type="button" data-value="Low">Low</button>
+                  <button type="button" data-value="Medium">Medium</button>
+                  <button type="button" data-value="High">High</button>
+                  <button type="button" data-value="Very High">
+                    Very High
+                  </button>
+                </div>
+                <input type="hidden" id="stress_level" name="stress_level" />
+                <small class="error-msg"></small>
+              </div>
+            </fieldset>
+            <div class="form-actions">
+              <button
+                class="primary-btn submit-btn"
+                id="submit-btn"
+                type="submit"
+              >
+                Generate my wellness signal <span>→</span>
+              </button>
+              <button class="reset-btn" id="reset-btn" type="reset">
+                Clear form
+              </button>
+            </div>
+            <p class="privacy-note">
+              Your answers are sent to the local MindNest API for prediction.
+              This tool is not a substitute for professional support.
+            </p>
+          </form>
+
+          <aside class="result-card" aria-live="polite">
+            <div class="result-top">
+              <span class="section-kicker">YOUR WELLNESS SIGNAL</span
+              ><span class="result-spark">✦</span>
+            </div>
+            <div id="state-idle" class="result-state">
+              <div class="result-illustration">🌱</div>
+              <h3>Your result will appear here.</h3>
+              <p>
+                Complete the check-in to receive your model-generated score.
+              </p>
+              <div class="scale">
+                <span>0 — 10 score scale</span>
+                <div><i></i></div>
+                <small>Waiting for your check-in</small>
+              </div>
+            </div>
+            <div id="state-loading" class="result-state" hidden>
+              <div class="loader"></div>
+              <h3>Reading your daily rhythm…</h3>
+              <p>Your answers are being processed by the wellness model.</p>
+            </div>
+            <div id="state-result" class="result-state" hidden>
+              <div class="score-ring">
+                <div>
+                  <strong id="score-number">0.00</strong
+                  ><small>out of 10</small>
+                </div>
+              </div>
+              <span id="score-band" class="score-band"></span>
+              <h3>Your signal is ready.</h3>
+              <p id="score-context"></p>
+              <p class="result-disclaimer">
+                This is a model estimate for reflection only. It is not a
+                diagnosis or clinical assessment.
+              </p>
+              <button class="secondary-btn" id="again-btn" type="button">
+                Update my answers
+              </button>
+            </div>
+            <div id="state-error" class="result-state" hidden>
+              <div class="result-illustration">☁</div>
+              <h3 id="error-label">Something went wrong</h3>
+              <p id="error-copy">Please check your answers and try again.</p>
+              <button class="secondary-btn" id="retry-btn" type="button">
+                Try again
+              </button>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <footer>
+        © 2026 MindNest. For informational purposes only — not a clinical
+        assessment.
+      </footer>
+    </main>
+    <script src="/script.js"></script>
+  </body>
+</html>
